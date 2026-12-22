@@ -1,0 +1,33 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# ML artefacts and data (large / private). "**/" so the rules also match inside api/.
+**/ml/models/
+**/ml/data/raw/
+**/ml/reports/evaluation.*
+mlruns/
+uploads/
+
+# Personal instructions for the coding assistant (kept local, not published)
+CLAUDE.md
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

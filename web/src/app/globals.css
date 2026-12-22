@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+/* Theme: follows the system setting; the toggle stores an override in data-theme.
+   Paper (light) is the primary theme, Study desk (dark) its partner. See design/DESIGN.md. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root,
+[data-theme="light"] {
+  --page: #f6f3ec;
+  --card: #fffdf8;
+  --inset: #f1ece1;
+  --border: #e7e1d4;
+  --ink: #1f1d1a;
+  --muted: #5f5850;
+  --track: #ece6da;
+  --blue: #2f5bd3;
+  --blue-soft: #e3eafb;
+  --high-bar: #e8b90f;
+  --high-swipe: #fce98a;
+  --high-text: #7a5600;
+  --high-wash: #fff6cc;
+  --low: #b9b1a3;
+  --context: #8a8275; /* baseline / context marks in charts */
+  --hollow: #a69e90;
+  --success: #2e7d4f;
+  --success-bg: #e3f1e8;
+  --danger: #9a3412;
+  --danger-bg: #fbe7df;
+  --heat-1: #eef2fc;
+  --heat-2: #e3eafb;
+  --heat-3: #c9d6f6;
+  --heat-4: #2f5bd3;
+  --shadow: 0 1px 2px rgba(60, 45, 20, 0.06), 0 6px 16px rgba(60, 45, 20, 0.05);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #15130f;
+    --card: #1e1b16;
+    --inset: #26221b;
+    --border: #2e2a22;
+    --ink: #ede6d6;
+    --muted: #a89f8c;
+    --track: #2e2a22;
+    --blue: #5b8def;
+    --blue-soft: #1e2a47;
+    --high-swipe: #5a4a12;
+    --high-text: #f2cc4c;
+    --high-wash: #2a2410;
+    --low: #6e675b;
+    --context: #8f877a;
+    --hollow: #6e675b;
+    --success: #7bc79a;
+    --success-bg: #17291f;
+    --danger: #f0a07f;
+    --danger-bg: #2e1a12;
+    --heat-1: #1b2235;
+    --heat-2: #1e2a47;
+    --heat-3: #2b4380;
+    --heat-4: #5b8def;
+    --shadow: none;
+    color-scheme: dark;
+  }
+}
+
+[data-theme="dark"] {
+  --page: #15130f;
+  --card: #1e1b16;
+  --inset: #26221b;
+  --border: #2e2a22;
+  --ink: #ede6d6;
+  --muted: #a89f8c;
+  --track: #2e2a22;
+  --blue: #5b8def;
+  --blue-soft: #1e2a47;
+  --high-swipe: #5a4a12;
+  --high-text: #f2cc4c;
+  --high-wash: #2a2410;
+  --low: #6e675b;
+  --context: #8f877a;
+  --hollow: #6e675b;
+  --success: #7bc79a;
+  --success-bg: #17291f;
+  --danger: #f0a07f;
+  --danger-bg: #2e1a12;
+  --heat-1: #1b2235;
+  --heat-2: #1e2a47;
+  --heat-3: #2b4380;
+  --heat-4: #5b8def;
+  --shadow: none;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-inset: var(--inset);
+  --color-line: var(--border);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-track: var(--track);
+  --color-blue: var(--blue);
+  --color-blue-soft: var(--blue-soft);
+  --color-high-bar: var(--high-bar);
+  --color-high-swipe: var(--high-swipe);
+  --color-high-text: var(--high-text);
+  --color-high-wash: var(--high-wash);
+  --color-low: var(--low);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-plex), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+/* Unlayered CSS would beat Tailwind utilities, so base styles and components live in layers. */
+@layer base {
+  html {
+    background: var(--page);
+  }
+
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  /* Cards: the only raised surface. */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  /* Yellow highlighter swipe behind High-chance topic names. */
+  .swipe {
+    background: linear-gradient(
+      to bottom,
+      transparent 40%,
+      var(--high-swipe) 40%,
+      var(--high-swipe) 96%,
+      transparent 96%
+    );
+    padding: 0 3px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--inset);
+    color: var(--ink);
+    border-radius: 7px;
+    padding: 2px 8px;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: nowrap;
+  }
+}
+
+/* Visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.nowrap-math {
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar-fill {
+    transition: width 500ms ease-out;
+  }
+}

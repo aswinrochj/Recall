@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EC3401 · Networks and Security — Recall</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed": "#2a1700",
+            "surface-dim": "#080d1d",
+            "inverse-primary": "#494bd7",
+            "primary-dim": "#6063ee",
+            "inverse-on-surface": "#505467",
+            "on-error-container": "#ff97a3",
+            "on-background": "#dfe4ff",
+            "surface-container": "#101832",
+            "surface-bright": "#202a4c",
+            "surface-variant": "#192445",
+            "on-tertiary-fixed-variant": "#563400",
+            "error-container": "#871c34",
+            "on-secondary-fixed": "#3d3e51",
+            "on-tertiary-container": "#4a2c00",
+            "surface-tint": "#c0c1ff",
+            "secondary": "#c6c4dd",
+            "on-error": "#490013",
+            "on-secondary": "#3e3e52",
+            "surface-container-high": "#151e3a",
+            "primary-fixed": "#7073ff",
+            "secondary-fixed": "#e2e0f9",
+            "on-secondary-fixed-variant": "#5a5a6f",
+            "on-primary-fixed-variant": "#010028",
+            "surface-container-lowest": "#000000",
+            "on-primary": "#2724b8",
+            "secondary-dim": "#b8b6cf",
+            "surface-container-highest": "#192445",
+            "outline": "#6a749a",
+            "tertiary-dim": "#e79400",
+            "tertiary-fixed": "#f8a010",
+            "error-dim": "#c44b5f",
+            "secondary-container": "#393a4d",
+            "inverse-surface": "#faf8ff",
+            "background": "#080d1d",
+            "surface": "#080d1d",
+            "primary": "#c0c1ff",
+            "primary-fixed-dim": "#6366f1",
+            "primary-container": "#3c3dca",
+            "secondary-fixed-dim": "#d4d2eb",
+            "tertiary-container": "#f8a010",
+            "surface-container-low": "#0b1228",
+            "outline-variant": "#3c476a",
+            "on-surface": "#dfe4ff",
+            "tertiary": "#ffb148",
+            "on-secondary-container": "#bebdd5",
+            "tertiary-fixed-dim": "#e79400",
+            "on-primary-container": "#e2e0ff",
+            "error": "#f97386",
+            "on-tertiary": "#573500",
+            "on-surface-variant": "#9faad2",
+            "on-primary-fixed": "#000000"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": ["Geist"],
+            "display": ["Geist"],
+            "body": ["Geist"],
+            "label": ["JetBrains Mono"]
+          },
+          "fontSize": {}
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Geist', sans-serif;
+      background-color: #080d1d;
+      color: #dfe4ff;
+      -webkit-font-smoothing: antialiased;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col font-body text-base">
+<!-- Top Navigation Bar -->
+<header class="bg-surface/80 dark:bg-surface/80 backdrop-blur-md docked full-width top-0 sticky z-50 border-b border-outline-variant/20 dark:border-outline-variant/20">
+<div class="flex items-center justify-between max-w-7xl mx-auto px-4 md:px-8 h-16 w-full">
+<div class="flex items-center gap-8">
+<a class="text-xl font-bold font-headline text-on-surface dark:text-on-surface tracking-tight flex items-center gap-2.5" href="#">
+<span class="w-7 h-7 rounded-lg bg-primary-fixed-dim/20 border border-primary-fixed-dim/40 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-lg" data-icon="insights">insights</span>
+</span>
+<span>Recall</span>
+</a>
+<nav class="hidden md:flex items-center gap-6 h-16">
+<a class="text-primary dark:text-primary font-semibold border-b-2 border-primary-fixed-dim pb-1 hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-medium hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Search</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-medium hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Model performance</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-medium hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" href="#">Upload</a>
+</nav>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Search" class="w-11 h-11 rounded-xl flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="search">search</span>
+</button>
+<button aria-label="Toggle theme" class="w-11 h-11 rounded-xl flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="dark_mode">dark_mode</span>
+</button>
+<button class="ml-1 w-9 h-9 rounded-full overflow-hidden border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary-fixed-dim" type="button">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A calm, minimalist portrait illustration of a university computer science student in a dark navy and electric indigo aesthetic, soft studio rim lighting, clean modern avatar style matching a dark-mode data analytics web application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCj7VbG-5QR-art0gj4TkuNmbQis0I2_YqrmqIoWMh9uFo3CYRFjnP6mMc6tVk_qamwMoPu_wc1ZfJEUwnTG0MdtafNiyveKGb1Bxn7b27AtAcr2YxnmqAZsTbj7Bh2jOsSYFLvxwPqsT8BVKaqkh-XtS-qBR19Otn3TYoe8Fs-Mj73x3vM9nB4mWd91n_-L7pSBjnVyqq2cXxfL50i4yW1fhVn6j5y63bjGFsqPedtbvtqwDoWblDG0oZbzOeBg"/>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 max-w-7xl w-full mx-auto px-4 md:px-8 py-8 space-y-6">
+<!-- Page Header -->
+<section class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+<div class="space-y-2">
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<a class="hover:text-on-surface transition-colors" href="#">Dashboard</a>
+<span>/</span>
+<span class="font-label text-on-surface">EC3401</span>
+</div>
+<h1 class="text-2xl md:text-3xl font-bold font-headline tracking-tight text-on-surface">
+<span class="font-label text-primary">EC3401</span> · Networks and Security
+        </h1>
+<p class="text-base text-on-surface-variant">
+          Regulation <span class="font-label">2021</span> · Semester <span class="font-label">4</span> · Based on <span class="font-label">8</span> past papers (<span class="font-label">2018–2025</span>)
+        </p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<div class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-surface-container border border-outline-variant/30 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="info">info</span>
+<span>Likely, not guaranteed</span>
+</div>
+<div class="inline-flex items-center p-1 rounded-xl bg-surface-container border border-outline-variant/30">
+<button class="px-4 min-h-[38px] rounded-lg text-sm font-medium bg-primary-fixed-dim text-on-primary-fixed font-semibold transition-all" type="button">
+            Topic view
+          </button>
+<button class="px-4 min-h-[38px] rounded-lg text-sm font-medium text-on-surface-variant hover:text-on-surface transition-all" type="button">
+            Unit view
+          </button>
+</div>
+</div>
+</section>
+<!-- Friendly Summary Card -->
+<section class="rounded-xl bg-surface-container border border-outline-variant/25 p-5 md:p-6 space-y-4">
+<div class="space-y-1">
+<h2 class="text-lg font-semibold font-headline text-on-surface">Focus on these 5 topics first</h2>
+<p class="text-base text-on-surface-variant">
+          These came up most often and look due for the next exam. Start here, then work down the list.
+        </p>
+</div>
+<div class="flex flex-wrap items-center gap-2.5">
+<a class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container-high border border-outline-variant/30 text-sm font-medium text-on-surface hover:border-primary-fixed-dim/50 transition-colors" href="#topic-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed"></span>
+          RSA algorithm
+        </a>
+<a class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container-high border border-outline-variant/30 text-sm font-medium text-on-surface hover:border-primary-fixed-dim/50 transition-colors" href="#topic-2">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed"></span>
+          TCP congestion control
+        </a>
+<a class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container-high border border-outline-variant/30 text-sm font-medium text-on-surface hover:border-primary-fixed-dim/50 transition-colors" href="#topic-3">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed"></span>
+          Distance vector vs link state routing
+        </a>
+<a class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container-high border border-outline-variant/30 text-sm font-medium text-on-surface hover:border-primary-fixed-dim/50 transition-colors" href="#topic-4">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed-dim"></span>
+          Firewalls and their types
+        </a>
+<a class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container-high border border-outline-variant/30 text-sm font-medium text-on-surface hover:border-primary-fixed-dim/50 transition-colors" href="#topic-5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed-dim"></span>
+          OSI vs TCP/IP model
+        </a>
+</div>
+</section>
+<!-- Filter Row -->
+<section class="flex flex-wrap items-center justify-between gap-3 pt-1">
+<div class="flex flex-wrap items-center gap-3">
+<!-- Unit Dropdown -->
+<div class="relative">
+<select aria-label="Filter by unit" class="min-h-[44px] pl-3.5 pr-9 rounded-xl bg-surface-container border border-outline-variant/30 text-sm font-medium text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-fixed-dim" id="unit-filter">
+<option value="all">Unit: All units</option>
+<option value="Unit I">Unit I · Network Models</option>
+<option value="Unit II">Unit II · Network Layer</option>
+<option value="Unit III">Unit III · Transport Layer</option>
+<option value="Unit IV">Unit IV · Network Security</option>
+<option value="Unit V">Unit V · Security Practices</option>
+</select>
+</div>
+<!-- Marks Quick-Filter Segmented Chips -->
+<div class="inline-flex items-center p-1 rounded-xl bg-surface-container border border-outline-variant/30" id="marks-filter">
+<button class="marks-chip px-3.5 min-h-[36px] rounded-lg text-sm font-medium bg-primary-fixed-dim text-on-primary-fixed font-semibold transition-all" data-marks="all" type="button">All</button>
+<button class="marks-chip px-3.5 min-h-[36px] rounded-lg text-sm font-medium text-on-surface-variant hover:text-on-surface transition-all" data-marks="2" type="button">2-mark</button>
+<button class="marks-chip px-3.5 min-h-[36px] rounded-lg text-sm font-medium text-on-surface-variant hover:text-on-surface transition-all" data-marks="13" type="button">13-mark</button>
+<button class="marks-chip px-3.5 min-h-[36px] rounded-lg text-sm font-medium text-on-surface-variant hover:text-on-surface transition-all" data-marks="15" type="button">15-mark</button>
+</div>
+<!-- Chance Dropdown -->
+<div class="relative">
+<select aria-label="Filter by chance" class="min-h-[44px] pl-3.5 pr-9 rounded-xl bg-surface-container border border-outline-variant/30 text-sm font-medium text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-fixed-dim" id="chance-filter">
+<option value="all">Chance: Any</option>
+<option value="High">High chance</option>
+<option value="Medium">Medium chance</option>
+<option value="Low">Low chance</option>
+</select>
+</div>
+</div>
+<div class="text-sm font-label text-on-surface-variant" id="topics-count">
+        8 topics
+      </div>
+</section>
+<!-- Ranked Topic Cards List -->
+<section class="space-y-3.5" id="topics-list">
+<!-- #1 RSA algorithm (EXPANDED) -->
+<article class="topic-card rounded-xl bg-surface-container border border-outline-variant/25 hover:border-primary-fixed-dim/50 hover:shadow-lg hover:shadow-primary-fixed-dim/10 transition-all duration-200 p-5" data-chance="High" data-marks="13" data-unit="Unit IV" id="topic-1">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+<!-- Left: Rank + Topic + Chips -->
+<div class="flex items-start gap-4 min-w-0 lg:w-[38%]">
+<span class="font-label text-lg font-bold text-on-surface-variant pt-0.5 shrink-0">#1</span>
+<div class="space-y-2 min-w-0">
+<h3 class="text-lg font-bold text-on-surface leading-snug">RSA algorithm</h3>
+<div class="flex flex-wrap items-center gap-2 text-xs">
+<span class="font-label px-2.5 py-1 rounded-md bg-surface-container-high border border-outline-variant/30 text-on-surface">13 marks</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container-high border border-outline-variant/30 text-on-surface-variant">Unit IV · Network Security</span>
+<span class="font-label text-on-surface-variant">Last asked 2023</span>
+</div>
+</div>
+</div>
+<!-- Middle: 8-Year Dot Timeline -->
+<div class="flex flex-col items-start lg:items-center gap-1.5 lg:w-[26%]">
+<div class="flex items-center gap-2.5">
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">18</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">19</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant"></span><span class="font-label text-[11px] text-on-surface-variant">20</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">21</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">22</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">23</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant"></span><span class="font-label text-[11px] text-on-surface-variant">24</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">25</span></div>
+</div>
+<span class="text-xs text-on-surface-variant">Asked <span class="font-label text-on-surface">6</span> of <span class="font-label text-on-surface">8</span> years</span>
+</div>
+<!-- Right: Probability Bar + Why? Button -->
+<div class="flex items-center justify-between lg:justify-end gap-5 lg:w-[32%]">
+<div class="flex-1 max-w-[200px] space-y-1.5">
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-label text-xl font-bold text-tertiary">84%</span>
+<span class="text-xs font-medium text-tertiary">High chance</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-tertiary-fixed" style="width: 84%"></div>
+</div>
+</div>
+<button aria-expanded="true" class="why-toggle min-h-[44px] px-3.5 rounded-xl inline-flex items-center gap-1 text-sm font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span>Why?</span>
+<span class="material-symbols-outlined text-[18px] transition-transform duration-200 rotate-180" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Expanded Why? Drawer -->
+<div class="why-drawer mt-4 pt-4 border-t border-outline-variant/20 space-y-2.5">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/30 text-sm text-on-surface">Comes every 2 years</span>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/30 text-sm text-on-surface">Skipped last exam, may be due</span>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/30 text-sm text-on-surface">Big-marks unit</span>
+</div>
+<p class="text-sm text-on-surface-variant">Based on patterns in past papers. Likely, not guaranteed.</p>
+</div>
+</article>
+<!-- #2 TCP congestion control -->
+<article class="topic-card rounded-xl bg-surface-container border border-outline-variant/25 hover:border-primary-fixed-dim/50 hover:shadow-lg hover:shadow-primary-fixed-dim/10 transition-all duration-200 p-5" data-chance="High" data-marks="13" data-unit="Unit III" id="topic-2">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+<div class="flex items-start gap-4 min-w-0 lg:w-[38%]">
+<span class="font-label text-lg font-bold text-on-surface-variant pt-0.5 shrink-0">#2</span>
+<div class="space-y-2 min-w-0">
+<h3 class="text-lg font-bold text-on-surface leading-snug">TCP congestion control</h3>
+<div class="flex flex-wrap items-center gap-2 text-xs">
+<span class="font-label px-2.5 py-1 rounded-md bg-surface-container-high border border-outline-variant/30 text-on-surface">13 marks</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container-high border border-outline-variant/30 text-on-surface-variant">Unit III · Transport Layer</span>
+<span class="font-label text-on-surface-variant">Last asked 2025</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-start lg:items-center gap-1.5 lg:w-[26%]">
+<div class="flex items-center gap-2.5">
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">18</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant"></span><span class="font-label text-[11px] text-on-surface-variant">19</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">20</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">21</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant"></span><span class="font-label text-[11px] text-on-surface-variant">22</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">23</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">24</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">25</span></div>
+</div>
+<span class="text-xs text-on-surface-variant">Asked <span class="font-label text-on-surface">6</span> of <span class="font-label text-on-surface">8</span> years</span>
+</div>
+<div class="flex items-center justify-between lg:justify-end gap-5 lg:w-[32%]">
+<div class="flex-1 max-w-[200px] space-y-1.5">
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-label text-xl font-bold text-tertiary">78%</span>
+<span class="text-xs font-medium text-tertiary">High chance</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-tertiary-fixed" style="width: 78%"></div>
+</div>
+</div>
+<button aria-expanded="false" class="why-toggle min-h-[44px] px-3.5 rounded-xl inline-flex items-center gap-1 text-sm font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span>Why?</span>
+<span class="material-symbols-outlined text-[18px] transition-transform duration-200" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</div>
+<div class="why-drawer hidden mt-4 pt-4 border-t border-outline-variant/20 space-y-2.5">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/30 text-sm text-on-surface">Asked 3 years in a row</span>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/30 text-sm text-on-surface">Core transport layer topic</span>
+</div>
+<p class="text-sm text-on-surface-variant">Based on patterns in past papers. Likely, not guaranteed.</p>
+</div>
+</article>
+<!-- #3 Distance vector vs link state routing -->
+<article class="topic-card rounded-xl bg-surface-container border border-outline-variant/25 hover:border-primary-fixed-dim/50 hover:shadow-lg hover:shadow-primary-fixed-dim/10 transition-all duration-200 p-5" data-chance="High" data-marks="13" data-unit="Unit II" id="topic-3">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+<div class="flex items-start gap-4 min-w-0 lg:w-[38%]">
+<span class="font-label text-lg font-bold text-on-surface-variant pt-0.5 shrink-0">#3</span>
+<div class="space-y-2 min-w-0">
+<h3 class="text-lg font-bold text-on-surface leading-snug">Distance vector vs link state routing</h3>
+<div class="flex flex-wrap items-center gap-2 text-xs">
+<span class="font-label px-2.5 py-1 rounded-md bg-surface-container-high border border-outline-variant/30 text-on-surface">13 marks</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container-high border border-outline-variant/30 text-on-surface-variant">Unit II · Network Layer</span>
+<span class="font-label text-on-surface-variant">Last asked 2024</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-start lg:items-center gap-1.5 lg:w-[26%]">
+<div class="flex items-center gap-2.5">
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">18</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant"></span><span class="font-label text-[11px] text-on-surface-variant">19</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">20</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant"></span><span class="font-label text-[11px] text-on-surface-variant">21</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">22</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">23</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">24</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant"></span><span class="font-label text-[11px] text-on-surface-variant">25</span></div>
+</div>
+<span class="text-xs text-on-surface-variant">Asked <span class="font-label text-on-surface">5</span> of <span class="font-label text-on-surface">8</span> years</span>
+</div>
+<div class="flex items-center justify-between lg:justify-end gap-5 lg:w-[32%]">
+<div class="flex-1 max-w-[200px] space-y-1.5">
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-label text-xl font-bold text-tertiary">71%</span>
+<span class="text-xs font-medium text-tertiary">High chance</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-tertiary-fixed" style="width: 71%"></div>
+</div>
+</div>
+<button aria-expanded="false" class="why-toggle min-h-[44px] px-3.5 rounded-xl inline-flex items-center gap-1 text-sm font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span>Why?</span>
+<span class="material-symbols-outlined text-[18px] transition-transform duration-200" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</div>
+<div class="why-drawer hidden mt-4 pt-4 border-t border-outline-variant/20 space-y-2.5">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/30 text-sm text-on-surface">Skipped last exam, may be due</span>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/30 text-sm text-on-surface">Frequent comparison question</span>
+</div>
+<p class="text-sm text-on-surface-variant">Based on patterns in past papers. Likely, not guaranteed.</p>
+</div>
+</article>
+<!-- #4 Firewalls and their types -->
+<article class="topic-card rounded-xl bg-surface-container border border-outline-variant/25 hover:border-primary-fixed-dim/50 hover:shadow-lg hover:shadow-primary-fixed-dim/10 transition-all duration-200 p-5" data-chance="Medium" data-marks="13" data-unit="Unit V" id="topic-4">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+<div class="flex items-start gap-4 min-w-0 lg:w-[38%]">
+<span class="font-label text-lg font-bold text-on-surface-variant pt-0.5 shrink-0">#4</span>
+<div class="space-y-2 min-w-0">
+<h3 class="text-lg font-bold text-on-surface leading-snug">Firewalls and their types</h3>
+<div class="flex flex-wrap items-center gap-2 text-xs">
+<span class="font-label px-2.5 py-1 rounded-md bg-surface-container-high border border-outline-variant/30 text-on-surface">13 marks</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container-high border border-outline-variant/30 text-on-surface-variant">Unit V · Security Practices</span>
+<span class="font-label text-on-surface-variant">Last asked 2023</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-start lg:items-center gap-1.5 lg:w-[26%]">
+<div class="flex items-center gap-2.5">
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant"></span><span class="font-label text-[11px] text-on-surface-variant">18</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">19</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant"></span><span class="font-label text-[11px] text-on-surface-variant">20</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">21</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">22</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">23</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant"></span><span class="font-label text-[11px] text-on-surface-variant">24</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant"></span><span class="font-label text-[11px] text-on-surface-variant">25</span></div>
+</div>
+<span class="text-xs text-on-surface-variant">Asked <span class="font-label text-on-surface">4</span> of <span class="font-label text-on-surface">8</span> years</span>
+</div>
+<div class="flex items-center justify-between lg:justify-end gap-5 lg:w-[32%]">
+<div class="flex-1 max-w-[200px] space-y-1.5">
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-label text-xl font-bold text-primary">63%</span>
+<span class="text-xs font-medium text-primary">Medium chance</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-primary-fixed-dim" style="width: 63%"></div>
+</div>
+</div>
+<button aria-expanded="false" class="why-toggle min-h-[44px] px-3.5 rounded-xl inline-flex items-center gap-1 text-sm font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span>Why?</span>
+<span class="material-symbols-outlined text-[18px] transition-transform duration-200" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</div>
+<div class="why-drawer hidden mt-4 pt-4 border-t border-outline-variant/20 space-y-2.5">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/30 text-sm text-on-surface">Not asked in 2024 or 2025</span>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/30 text-sm text-on-surface">Steady Unit V favourite</span>
+</div>
+<p class="text-sm text-on-surface-variant">Based on patterns in past papers. Likely, not guaranteed.</p>
+</div>
+</article>
+<!-- #5 OSI vs TCP/IP model -->
+<article class="topic-card rounded-xl bg-surface-container border border-outline-variant/25 hover:border-primary-fixed-dim/50 hover:shadow-lg hover:shadow-primary-fixed-dim/10 transition-all duration-200 p-5" data-chance="Medium" data-marks="2" data-unit="Unit I" id="topic-5">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+<div class="flex items-start gap-4 min-w-0 lg:w-[38%]">
+<span class="font-label text-lg font-bold text-on-surface-variant pt-0.5 shrink-0">#5</span>
+<div class="space-y-2 min-w-0">
+<h3 class="text-lg font-bold text-on-surface leading-snug">OSI vs TCP/IP model</h3>
+<div class="flex flex-wrap items-center gap-2 text-xs">
+<span class="font-label px-2.5 py-1 rounded-md bg-surface-container-high border border-outline-variant/30 text-on-surface">2 marks</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container-high border border-outline-variant/30 text-on-surface-variant">Unit I · Network Models</span>
+<span class="font-label text-on-surface-variant">Last asked 2025</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-start lg:items-center gap-1.5 lg:w-[26%]">
+<div class="flex items-center gap-2.5">
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">18</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">19</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">20</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">21</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant"></span><span class="font-label text-[11px] text-on-surface-variant">22</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">23</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">24</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">25</span></div>
+</div>
+<span class="text-xs text-on-surface-variant">Asked <span class="font-label text-on-surface">7</span> of <span class="font-label text-on-surface">8</span> years</span>
+</div>
+<div class="flex items-center justify-between lg:justify-end gap-5 lg:w-[32%]">
+<div class="flex-1 max-w-[200px] space-y-1.5">
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-label text-xl font-bold text-primary">58%</span>
+<span class="text-xs font-medium text-primary">Medium chance</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-primary-fixed-dim" style="width: 58%"></div>
+</div>
+</div>
+<button aria-expanded="false" class="why-toggle min-h-[44px] px-3.5 rounded-xl inline-flex items-center gap-1 text-sm font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span>Why?</span>
+<span class="material-symbols-outlined text-[18px] transition-transform duration-200" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</div>
+<div class="why-drawer hidden mt-4 pt-4 border-t border-outline-variant/20 space-y-2.5">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/30 text-sm text-on-surface">Almost every year in Part A</span>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/30 text-sm text-on-surface">Quick 2-mark revision</span>
+</div>
+<p class="text-sm text-on-surface-variant">Based on patterns in past papers. Likely, not guaranteed.</p>
+</div>
+</article>
+<!-- #6 Diffie–Hellman key exchange -->
+<article class="topic-card rounded-xl bg-surface-container border border-outline-variant/25 hover:border-primary-fixed-dim/50 hover:shadow-lg hover:shadow-primary-fixed-dim/10 transition-all duration-200 p-5" data-chance="Medium" data-marks="15" data-unit="Unit IV" id="topic-6">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+<div class="flex items-start gap-4 min-w-0 lg:w-[38%]">
+<span class="font-label text-lg font-bold text-on-surface-variant pt-0.5 shrink-0">#6</span>
+<div class="space-y-2 min-w-0">
+<h3 class="text-lg font-bold text-on-surface leading-snug">Diffie–Hellman key exchange</h3>
+<div class="flex flex-wrap items-center gap-2 text-xs">
+<span class="font-label px-2.5 py-1 rounded-md bg-surface-container-high border border-outline-variant/30 text-on-surface">15 marks</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container-high border border-outline-variant/30 text-on-surface-variant">Unit IV · Network Security</span>
+<span class="font-label text-on-surface-variant">Last asked 2022</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-start lg:items-center gap-1.5 lg:w-[26%]">
+<div class="flex items-center gap-2.5">
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant"></span><span class="font-label text-[11px] text-on-surface-variant">18</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">19</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant"></span><span class="font-label text-[11px] text-on-surface-variant">20</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">21</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">22</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant"></span><span class="font-label text-[11px] text-on-surface-variant">23</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant"></span><span class="font-label text-[11px] text-on-surface-variant">24</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant"></span><span class="font-label text-[11px] text-on-surface-variant">25</span></div>
+</div>
+<span class="text-xs text-on-surface-variant">Asked <span class="font-label text-on-surface">3</span> of <span class="font-label text-on-surface">8</span> years</span>
+</div>
+<div class="flex items-center justify-between lg:justify-end gap-5 lg:w-[32%]">
+<div class="flex-1 max-w-[200px] space-y-1.5">
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-label text-xl font-bold text-primary">52%</span>
+<span class="text-xs font-medium text-primary">Medium chance</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-primary-fixed-dim" style="width: 52%"></div>
+</div>
+</div>
+<button aria-expanded="false" class="why-toggle min-h-[44px] px-3.5 rounded-xl inline-flex items-center gap-1 text-sm font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span>Why?</span>
+<span class="material-symbols-outlined text-[18px] transition-transform duration-200" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</div>
+<div class="why-drawer hidden mt-4 pt-4 border-t border-outline-variant/20 space-y-2.5">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/30 text-sm text-on-surface">Big-marks unit</span>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/30 text-sm text-on-surface">Long gap since 2022</span>
+</div>
+<p class="text-sm text-on-surface-variant">Based on patterns in past papers. Likely, not guaranteed.</p>
+</div>
+</article>
+<!-- #7 CRC error detection -->
+<article class="topic-card rounded-xl bg-surface-container border border-outline-variant/25 hover:border-primary-fixed-dim/50 hover:shadow-lg hover:shadow-primary-fixed-dim/10 transition-all duration-200 p-5" data-chance="Medium" data-marks="2" data-unit="Unit I" id="topic-7">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+<div class="flex items-start gap-4 min-w-0 lg:w-[38%]">
+<span class="font-label text-lg font-bold text-on-surface-variant pt-0.5 shrink-0">#7</span>
+<div class="space-y-2 min-w-0">
+<h3 class="text-lg font-bold text-on-surface leading-snug">CRC error detection</h3>
+<div class="flex flex-wrap items-center gap-2 text-xs">
+<span class="font-label px-2.5 py-1 rounded-md bg-surface-container-high border border-outline-variant/30 text-on-surface">2 marks</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container-high border border-outline-variant/30 text-on-surface-variant">Unit I · Network Models</span>
+<span class="font-label text-on-surface-variant">Last asked 2024</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-start lg:items-center gap-1.5 lg:w-[26%]">
+<div class="flex items-center gap-2.5">
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">18</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant"></span><span class="font-label text-[11px] text-on-surface-variant">19</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">20</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant"></span><span class="font-label text-[11px] text-on-surface-variant">21</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">22</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant"></span><span class="font-label text-[11px] text-on-surface-variant">23</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">24</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant"></span><span class="font-label text-[11px] text-on-surface-variant">25</span></div>
+</div>
+<span class="text-xs text-on-surface-variant">Asked <span class="font-label text-on-surface">4</span> of <span class="font-label text-on-surface">8</span> years</span>
+</div>
+<div class="flex items-center justify-between lg:justify-end gap-5 lg:w-[32%]">
+<div class="flex-1 max-w-[200px] space-y-1.5">
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-label text-xl font-bold text-primary">44%</span>
+<span class="text-xs font-medium text-primary">Medium chance</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-primary-fixed-dim" style="width: 44%"></div>
+</div>
+</div>
+<button aria-expanded="false" class="why-toggle min-h-[44px] px-3.5 rounded-xl inline-flex items-center gap-1 text-sm font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span>Why?</span>
+<span class="material-symbols-outlined text-[18px] transition-transform duration-200" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</div>
+<div class="why-drawer hidden mt-4 pt-4 border-t border-outline-variant/20 space-y-2.5">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/30 text-sm text-on-surface">Comes every 2 years</span>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/30 text-sm text-on-surface">Short numerical or definition</span>
+</div>
+<p class="text-sm text-on-surface-variant">Based on patterns in past papers. Likely, not guaranteed.</p>
+</div>
+</article>
+<!-- #8 IPv4 vs IPv6 addressing -->
+<article class="topic-card rounded-xl bg-surface-container border border-outline-variant/25 hover:border-primary-fixed-dim/50 hover:shadow-lg hover:shadow-primary-fixed-dim/10 transition-all duration-200 p-5" data-chance="Low" data-marks="2" data-unit="Unit II" id="topic-8">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+<div class="flex items-start gap-4 min-w-0 lg:w-[38%]">
+<span class="font-label text-lg font-bold text-on-surface-variant pt-0.5 shrink-0">#8</span>
+<div class="space-y-2 min-w-0">
+<h3 class="text-lg font-bold text-on-surface leading-snug">IPv4 vs IPv6 addressing</h3>
+<div class="flex flex-wrap items-center gap-2 text-xs">
+<span class="font-label px-2.5 py-1 rounded-md bg-surface-container-high border border-outline-variant/30 text-on-surface">2 marks</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container-high border border-outline-variant/30 text-on-surface-variant">Unit II · Network Layer</span>
+<span class="font-label text-on-surface-variant">Last asked 2021</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-start lg:items-center gap-1.5 lg:w-[26%]">
+<div class="flex items-center gap-2.5">
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">18</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant"></span><span class="font-label text-[11px] text-on-surface-variant">19</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">20</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span><span class="font-label text-[11px] text-on-surface-variant">21</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant"></span><span class="font-label text-[11px] text-on-surface-variant">22</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant"></span><span class="font-label text-[11px] text-on-surface-variant">23</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant"></span><span class="font-label text-[11px] text-on-surface-variant">24</span></div>
+<div class="flex flex-col items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-outline-variant"></span><span class="font-label text-[11px] text-on-surface-variant">25</span></div>
+</div>
+<span class="text-xs text-on-surface-variant">Asked <span class="font-label text-on-surface">3</span> of <span class="font-label text-on-surface">8</span> years</span>
+</div>
+<div class="flex items-center justify-between lg:justify-end gap-5 lg:w-[32%]">
+<div class="flex-1 max-w-[200px] space-y-1.5">
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-label text-xl font-bold text-on-surface-variant">31%</span>
+<span class="text-xs font-medium text-on-surface-variant">Low chance</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-outline" style="width: 31%"></div>
+</div>
+</div>
+<button aria-expanded="false" class="why-toggle min-h-[44px] px-3.5 rounded-xl inline-flex items-center gap-1 text-sm font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span>Why?</span>
+<span class="material-symbols-outlined text-[18px] transition-transform duration-200" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</div>
+<div class="why-drawer hidden mt-4 pt-4 border-t border-outline-variant/20 space-y-2.5">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/30 text-sm text-on-surface">Rarely asked recently</span>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/30 text-sm text-on-surface">Good as a backup 2-mark</span>
+</div>
+<p class="text-sm text-on-surface-variant">Based on patterns in past papers. Likely, not guaranteed.</p>
+</div>
+</article>
+</section>
+<!-- Footer Note -->
+<footer class="pt-4 pb-8 text-center">
+<p class="text-sm text-on-surface-variant">
+        Predictions come from patterns in past papers. They help you prioritise — they are likely, not guaranteed.
+      </p>
+</footer>
+</main>
+<script>
+    // Toggle "Why?" drawers
+    document.querySelectorAll('.why-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.topic-card');
+        const drawer = card.querySelector('.why-drawer');
+        const icon = btn.querySelector('.material-symbols-outlined');
+        const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+
+        btn.setAttribute('aria-expanded', String(!isExpanded));
+        drawer.classList.toggle('hidden');
+        icon.classList.toggle('rotate-180');
+      });
+    });
+
+    // Filter logic
+    const unitFilter = document.getElementById('unit-filter');
+    const chanceFilter = document.getElementById('chance-filter');
+    const marksButtons = document.querySelectorAll('.marks-chip');
+    const cards = document.querySelectorAll('.topic-card');
+    const countLabel = document.getElementById('topics-count');
+
+    let activeMarks = 'all';
+
+    function applyFilters() {
+      const unitVal = unitFilter.value;
+      const chanceVal = chanceFilter.value;
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const matchUnit = unitVal === 'all' || card.dataset.unit === unitVal;
+        const matchMarks = activeMarks === 'all' || card.dataset.marks === activeMarks;
+        const matchChance = chanceVal === 'all' || card.dataset.chance === chanceVal;
+
+        if (matchUnit && matchMarks && matchChance) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      countLabel.textContent = `${visibleCount} ${visibleCount === 1 ? 'topic' : 'topics'}`;
+    }
+
+    unitFilter.addEventListener('change', applyFilters);
+    chanceFilter.addEventListener('change', applyFilters);
+
+    marksButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeMarks = btn.dataset.marks;
+        marksButtons.forEach((b) => {
+          b.classList.remove('bg-primary-fixed-dim', 'text-on-primary-fixed', 'font-semibold');
+          b.classList.add('text-on-surface-variant');
+        });
+        btn.classList.add('bg-primary-fixed-dim', 'text-on-primary-fixed', 'font-semibold');
+        btn.classList.remove('text-on-surface-variant');
+        applyFilters();
+      });
+    });
+  </script>
+</body></html>

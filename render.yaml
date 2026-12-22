@@ -1,0 +1,63 @@
+# Render blueprint: API + background worker + Postgres + Redis (Key Value).
+# The web app (Next.js) deploys to Vercel; it proxies /api/* to the API below.
+# Secrets marked `sync: false` are typed into the Render dashboard, never committed.
+# Note: background workers are not on Render's free plan.
+services:
+  - type: web
+    name: recall-api
+    runtime: docker
+    rootDir: api
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars: &apienv
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: recall-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: recall-redis
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DEV_LOGIN_ENABLED
+        value: "false"
+      # API and worker are separate machines: keep uploads in Postgres.
+      - key: STORAGE_BACKEND
+        value: database
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: ALLOWED_EMAIL_DOMAIN
+        sync: false
+      - key: ADMIN_EMAILS
+        sync: false
+      # e.g. https://recall.vercel.app and https://recall.vercel.app/api/auth/callback
+      - key: WEB_URL
+        sync: false
+      - key: OAUTH_REDIRECT_URL
+        sync: false
+
+  - type: worker
+    name: recall-worker
+    runtime: docker
+    rootDir: api
+    dockerfilePath: ./Dockerfile
+    dockerCommand: python -m app.worker
+    envVars: *apienv
+
+  - type: keyvalue
+    name: recall-redis
+    ipAllowList: [] # only Render services can connect
+    maxmemoryPolicy: noeviction # queued jobs must never be evicted
+
+databases:
+  - name: recall-db
+    databaseName: recall
+    user: recall
